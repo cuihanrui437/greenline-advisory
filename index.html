@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenline Advisory — Sustainability consulting for manufacturers</title>
+<meta name="description" content="Greenline Advisory helps mid-size manufacturers measure, report and reduce emissions. Carbon baselines, ESG reporting, supplier audits and net-zero roadmaps. Request a proposal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a17'/%3E%3Cpath d='M20 44V26l12-8 12 8v18' fill='none' stroke='%23faf6ef' stroke-width='3'/%3E%3Cpath d='M32 44V30' stroke='%23b4552d' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1b1a17; --ink-soft:#3e3a32; --cream:#faf6ef; --paper:#fffdf8;
+    --line:#ded7c8; --terracotta:#b4552d; --terracotta-dark:#93431f;
+    --sage:#5d6b52; --sage-soft:#eef0e8; --muted:#6b655a; --error:#9a2d1c;
+    --radius:6px; --wrap:1120px;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:var(--terracotta-dark)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+  h1{font-size:clamp(2.4rem,5vw,3.9rem)}
+  h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  h3{font-size:1.22rem;line-height:1.25}
+  p{margin:0 0 1em}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+  .skip:focus{left:12px;top:12px}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta-dark);font-weight:700;margin:0 0 14px}
+  .lede{font-size:1.08rem;color:var(--ink-soft);max-width:62ch}
+  .btn{display:inline-block;padding:13px 22px;border-radius:4px;border:1.5px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+  .btn-primary{background:var(--terracotta);color:#fff}
+  .btn-primary:hover{background:var(--terracotta-dark)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+  :focus-visible{outline:3px solid #19647e;outline-offset:2px}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand svg{width:34px;height:40px;flex:none}
+  .brand-name{display:block;font-family:var(--serif);font-size:1.16rem;letter-spacing:.01em}
+  .brand-sub{display:block;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav a{color:var(--ink-soft);text-decoration:none;font-size:.9rem}
+  .nav a:hover{color:var(--terracotta-dark)}
+  .nav .btn{padding:10px 16px}
+
+  /* hero */
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+  .hero h1 em{font-style:italic;color:var(--terracotta-dark)}
+  .hero .lede{margin-top:18px;font-size:1.12rem}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .hero-points{list-style:none;padding:0;margin:22px 0 0;display:flex;gap:22px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+  .hero-points li::before{content:"—";margin-right:8px;color:var(--terracotta)}
+  .hero-art{background:var(--sage-soft);border:1px solid var(--line);border-radius:8px;padding:22px}
+  .art-caption{font-size:.78rem;color:var(--muted);margin:10px 0 0;line-height:1.45}
+
+  /* stats */
+  .stats{background:var(--ink);color:var(--cream);padding:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat{padding:26px 24px;border-left:1px solid rgba(250,246,239,.16)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:400;line-height:1.1}
+  .stat span{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-top:6px}
+
+  /* sections */
+  section{padding:72px 0}
+  .section-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:end;margin-bottom:40px}
+  .section-head .lede{margin:0}
+  .note-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font-size:.85rem;color:var(--muted);line-height:1.5}
+  .note-box strong{color:var(--ink)}
+
+  /* services */
+  .services{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(27,26,23,.08)}
+  .tag{align-self:flex-start;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:var(--sage-soft);color:var(--sage);border:1px solid #d3d9c9;padding:4px 9px;border-radius:3px;font-weight:700;margin-bottom:14px}
+  .card h3{margin-bottom:10px}
+  .card .desc{font-size:.92rem;color:var(--ink-soft);flex:1 1 auto}
+  .spec{list-style:none;padding:14px 0 0;margin:16px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+  .spec li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+  .spec b{color:var(--ink);font-weight:600}
+  .price{font-family:var(--serif);font-size:1.5rem;margin:16px 0 4px}
+  .price small{font-family:var(--sans);font-size:.78rem;color:var(--muted);display:block;margin-top:2px}
+  .card .btn{margin-top:16px;text-align:center}
+  .card-wide{background:var(--sage);color:#f6f4ec;border-color:#4b5744;grid-column:span 1}
+  .card-wide h3,.card-wide .price{color:#fff}
+  .card-wide .desc{color:#e8e9e0}
+  .card-wide .btn-ghost{border-color:#f6f4ec;color:#f6f4ec}
+  .card-wide .btn-ghost:hover{background:#f6f4ec;color:var(--sage)}
+
+  /* approach */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .step{border-top:2px solid var(--ink);padding-top:16px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:.8rem;font-weight:700;margin-bottom:12px}
+  .step h3{font-size:1.08rem}
+  .step p{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+  /* team */
+  .team{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .person{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--cream)}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--sage-soft);border:1px solid #d3d9c9;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;color:var(--sage);margin-bottom:14px}
+  .person h3{margin-bottom:2px;font-size:1.1rem}
+  .person .role{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--terracotta-dark);font-weight:700;margin-bottom:10px}
+  .person p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .quote{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--terracotta);border-radius:var(--radius);padding:24px}
+  .quote p{font-family:var(--serif);font-size:1.05rem;line-height:1.5;margin-bottom:14px}
+  .quote footer{font-size:.8rem;color:var(--muted)}
+
+  /* form */
+  .enquiry{background:var(--ink);color:var(--cream)}
+  .enquiry h2,.enquiry h3{color:var(--cream)}
+  .enquiry-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:52px;align-items:start}
+  .enquiry .lede{color:#dcd7cb}
+  .enquiry ul.checks{list-style:none;padding:0;margin:24px 0 0;font-size:.9rem;color:#dcd7cb}
+  .checks li{padding:6px 0 6px 24px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;color:#a9b79b;font-weight:700}
+  .contact{margin-top:26px;font-size:.88rem;color:#dcd7cb;border-top:1px solid rgba(250,246,239,.2);padding-top:18px}
+  .contact a{color:#f0c9a8}
+  .form-card{background:var(--paper);color:var(--ink);border-radius:8px;padding:30px}
+  .form-card h3{margin:0 0 4px;font-size:1.5rem}
+  .form-sub{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+  .required{color:var(--terracotta-dark)}
+  .field{margin-bottom:16px}
+  .label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;margin-bottom:6px}
+  .label .optional{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],input[type=tel],select,textarea{
+    width:100%;padding:11px 12px;border:1px solid #cfc7b6;border-radius:4px;background:#fff;color:var(--ink);
+    font-family:var(--sans);font-size:.95rem}
+  input:focus,select:focus,textarea:focus{border-color:#19647e;outline:2px solid rgba(25,100,126,.18);outline-offset:0}
+  textarea{min-height:104px;resize:vertical}
+  .hint{font-size:.76rem;color:var(--muted);margin:6px 0 0}
+  .err{font-size:.78rem;color:var(--error);font-weight:600;margin:6px 0 0;min-height:1px}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--ink-soft);margin:6px 0 10px}
+  .check input{margin-top:3px;width:16px;height:16px;flex:none}
+  .form-card .btn{width:100%;margin-top:8px}
+  .form-note{font-size:.74rem;color:var(--muted);text-align:center;margin:12px 0 0}
+  .status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .success{border:1.5px solid var(--sage);border-radius:8px;padding:26px;background:var(--sage-soft);color:var(--ink)}
+  .success h3{margin-bottom:8px}
+  .success dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.9rem;margin:18px 0}
+  .success dt{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  .success dd{margin:0;font-weight:600}
+  .success .btn{margin-top:8px;width:auto}
+  .disclaimer{font-size:.76rem;color:var(--muted);border-left:3px solid var(--terracotta);padding-left:12px;margin:18px 0 0}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--terracotta-dark);font-size:1.1rem}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;font-size:.92rem;color:var(--ink-soft)}
+
+  /* footer */
+  footer.site{background:#141310;color:#cfc9bd;padding:48px 0 28px;font-size:.86rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+  .foot-grid h4{font-family:var(--serif);font-size:1rem;color:#f2eee3;font-weight:400;margin:0 0 10px}
+  .foot-brand{font-family:var(--serif);font-size:1.2rem;color:#f2eee3;display:block;margin-bottom:8px}
+  footer.site a{color:#e8c8ab;text-decoration:none}
+  footer.site a:hover{text-decoration:underline}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:#9d978b}
+
+  @media (max-width:980px){
+    .hero-grid,.section-head,.enquiry-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+    .cards,.steps,.people{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat:nth-child(3){border-left:0}
+    .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    section{padding:52px 0}
+    .hero{padding:44px 0 38px}
+    .cards,.steps,.people,.quotes,.row{grid-template-columns:minmax(0,1fr)}
+    .stat{padding:20px}
+    .form-card{padding:22px}
+    .nav{gap:14px}
+    .nav a{font-size:.85rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Greenline Advisory — back to top">
+      <svg viewBox="0 0 36 44" aria-hidden="true" focusable="false">
+        <path d="M18 4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M8 40V20L18 10l10 10v20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M18 40V26" fill="none" stroke="#b4552d" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="18" cy="17" r="2" fill="#b4552d"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Greenline Advisory</span>
+        <span class="brand-sub">Sustainability consulting · Shanghai</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#approach">How we work</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#enquiry">Request a proposal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">For mid-size manufacturers in China</p>
+        <h1 id="hero-heading">Emissions numbers your <em>buyers</em> will accept.</h1>
+        <p class="lede">We help mid-size manufacturers measure their carbon footprint, report it in the
+          format their customers demand, and cut the easy tonnes first — with evidence an auditor can
+          follow, not a slide deck.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">See service packages</a>
+          <a class="btn btn-ghost" href="#enquiry">Request a proposal</a>
+        </div>
+        <ul class="hero-points">
+          <li>Scope 1–3 capable</li>
+          <li>GRI and CSRD aligned</li>
+          <li>Audit-ready evidence</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Illustration: a factory outline, a downward trend line and a leaf">
+          <rect x="0" y="0" width="420" height="300" fill="none"/>
+          <path d="M40 232h340" stroke="#c9cdbd" stroke-width="2"/>
+          <path d="M78 232V132l34 22v-22l34 22v-22l34 22v78" fill="#e6e7db" stroke="#8a927e" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="164" y="176" width="26" height="24" fill="#faf6ef" stroke="#8a927e" stroke-width="2"/>
+          <rect x="204" y="176" width="26" height="24" fill="#faf6ef" stroke="#8a927e" stroke-width="2"/>
+          <path d="M78 106V78h20v28" fill="none" stroke="#8a927e" stroke-width="2"/>
+          <path d="M262 200c40-10 52-48 58-78" fill="none" stroke="#b4552d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="320" cy="122" r="5" fill="#b4552d"/>
+          <path d="M300 96c14-18 34-20 46-14-2 16-14 30-32 32-8 1-12-8-14-18z" fill="#5d6b52"/>
+          <path d="M300 96c12 4 24 10 32 22" fill="none" stroke="#3f4a37" stroke-width="2"/>
+        </svg>
+        <p class="art-caption">A baseline you can defend, a roadmap you can actually fund.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="Practice summary">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>60+</b><span>engagements since 2019</span></div>
+      <div class="stat"><b>3</b><span>senior consultants</span></div>
+      <div class="stat"><b>12</b><span>manufacturing sectors</span></div>
+      <div class="stat"><b>¥68k</b><span>from, per engagement</span></div>
+    </div>
+  </div>
+
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Service packages</p>
+          <h2 id="services-heading">Five ways to start.</h2>
+        </div>
+        <p class="lede">Fixed-scope packages with published starting fees. Most clients begin with a
+          baseline and move to reporting or a roadmap once the numbers exist.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <span class="tag">Carbon</span>
+          <h3>Carbon baseline &amp; footprint</h3>
+          <p class="desc">Scope 1 and 2 inventory, plus a screening of the three largest Scope 3
+            categories. Built on your meter data and purchase records, with assumptions documented.</p>
+          <ul class="spec">
+            <li><span>Duration</span><b>4–6 weeks</b></li>
+            <li><span>Output</span><b>Inventory + method note</b></li>
+            <li><span>Best for</span><b>First-time reporting</b></li>
+          </ul>
+          <p class="price">from ¥68,000<small>fixed scope, one site</small></p>
+          <a class="btn btn-primary choose" href="#enquiry" data-service="baseline">Request this package</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Reporting</span>
+          <h3>ESG / sustainability report</h3>
+          <p class="desc">A report your customers and lenders can read: materiality, metrics, narrative
+            and a data trail. Written to GRI with a CSRD readiness check.</p>
+          <ul class="spec">
+            <li><span>Duration</span><b>6–8 weeks</b></li>
+            <li><span>Output</span><b>Report + data book</b></li>
+            <li><span>Best for</span><b>Buyer and bank requests</b></li>
+          </ul>
+          <p class="price">from ¥95,000<small>includes two review rounds</small></p>
+          <a class="btn btn-primary choose" href="#enquiry" data-service="reporting">Request this package</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Supply chain</span>
+          <h3>Supplier audit &amp; engagement</h3>
+          <p class="desc">Questionnaire, evidence check and a short site visit for the suppliers that
+            matter most. We report gaps, not just scores.</p>
+          <ul class="spec">
+            <li><span>Duration</span><b>2–3 weeks per supplier</b></li>
+            <li><span>Output</span><b>Audit note + action list</b></li>
+            <li><span>Best for</span><b>Buyer-driven programmes</b></li>
+          </ul>
+          <p class="price">from ¥12,000<small>per supplier</small></p>
+          <a class="btn btn-primary choose" href="#enquiry" data-service="supplier">Request this package</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Strategy</span>
+          <h3>Net-zero roadmap &amp; targets</h3>
+          <p class="desc">A costed abatement curve, target setting aligned with SBTi logic, and a
+            three-year implementation plan with owners and budget lines.</p>
+          <ul class="spec">
+            <li><span>Duration</span><b>8 weeks</b></li>
+            <li><span>Output</span><b>Roadmap + model</b></li>
+            <li><span>Best for</span><b>Board and customer commitments</b></li>
+          </ul>
+          <p class="price">from ¥120,000<small>one site, up to 15 measures</small></p>
+          <a class="btn btn-primary choose" href="#enquiry" data-service="roadmap">Request this package</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Capability</span>
+          <h3>Training for operations teams</h3>
+          <p class="desc">A practical day for plant and procurement staff: what the numbers mean, where
+            they come from, and how to keep the data clean between audits.</p>
+          <ul class="spec">
+            <li><span>Duration</span><b>1–2 days</b></li>
+            <li><span>Output</span><b>Workshop + workbook</b></li>
+            <li><span>Best for</span><b>New sustainability leads</b></li>
+          </ul>
+          <p class="price">from ¥18,000<small>up to 15 participants</small></p>
+          <a class="btn btn-primary choose" href="#enquiry" data-service="training">Request this package</a>
+        </article>
+
+        <article class="card card-wide">
+          <span class="tag" style="background:rgba(255,255,255,.14);color:#f2eee3;border-color:rgba(255,255,255,.25)">Not sure yet?</span>
+          <h3>Start with a scoping call.</h3>
+          <p class="desc">Thirty minutes with a consultant to work out which package fits, what data you
+            already have, and what a realistic first year looks like. No charge.</p>
+          <p class="price" style="font-size:1.1rem">Free · 30 minutes</p>
+          <a class="btn btn-ghost" href="#enquiry" data-service="scoping">Book a scoping call</a>
+        </article>
+
+      </div>
+      <p class="hint" style="margin-top:22px">Fees are indicative starting points in CNY, excluding
+        travel outside Shanghai. Every engagement is scoped in writing before work begins.</p>
+    </div>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2 id="approach-heading">Three steps, no surprises.</h2>
+        </div>
+        <p class="lede">Small team, fixed scope, written outputs. We do not sell software licences or
+          take commissions from offset providers.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Send the enquiry</h3>
+          <p>Tell us the service, your budget range and your timing. We reply within two working days
+            with either a scoping call or a short clarifying email.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Scope and quote</h3>
+          <p>A written scope: sites, data sources, deliverables, fees and assumptions. One page, fixed
+            price, two revision rounds included.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Deliver and hand over</h3>
+          <p>Working sessions with your team, then the deliverable plus the method note, so your staff
+            can repeat the exercise next year.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="team-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The team</p>
+          <h2 id="team-heading">Who you will actually work with.</h2>
+        </div>
+        <p class="lede">No junior substitution. The consultant who scopes your project delivers it.</p>
+      </div>
+      <div class="people">
+        <article class="person">
+          <div class="avatar" aria-hidden="true">LW</div>
+          <h3>Dr Lin Wei</h3>
+          <p class="role">Founding partner · carbon</p>
+          <p>Fourteen years in environmental engineering and third-party verification. Leads baseline
+            studies and target setting; PhD from Tongji University.</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">MC</div>
+          <h3>Maria Chen</h3>
+          <p class="role">Lead consultant · supply chains</p>
+          <p>Nine years auditing suppliers across Zhejiang and Jiangsu. Runs supplier programmes for
+            three European buyers sourcing from China.</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">JB</div>
+          <h3>Jonas Berg</h3>
+          <p class="role">Reporting lead</p>
+          <p>Eleven years in sustainability reporting. Writes to GRI and CSRD, and builds the data books
+            that auditors ask for.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quotes-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Client feedback</p>
+          <h2 id="quotes-heading">What clients say afterwards.</h2>
+        </div>
+        <p class="lede">Two comments from recent engagements, quoted with permission.</p>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“They found the meter data we had forgotten about and rebuilt our baseline around it. The
+            buyer’s auditor accepted the inventory without a single follow-up question.”</p>
+          <footer>Operations director, components manufacturer, Ningbo</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“The report was written for our finance team, not for a sustainability conference. That is
+            why the board actually approved the roadmap.”</p>
+          <footer>Chief financial officer, packaging manufacturer, Suzhou</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquiry" id="enquiry" aria-labelledby="enquiry-heading">
+    <div class="wrap enquiry-grid">
+      <div>
+        <p class="eyebrow" style="color:#e0a97f">Project enquiry</p>
+        <h2 id="enquiry-heading">Request a proposal.</h2>
+        <p class="lede">Tell us what you need. We reply within two working days, usually with a scoping
+          call rather than a sales pitch.</p>
+        <ul class="checks">
+          <li>Fixed-scope quotes, no hourly billing</li>
+          <li>Written scope before work starts</li>
+          <li>Data handled in China</li>
+          <li>No offset-commission arrangements</li>
+        </ul>
+        <p class="contact">
+          Prefer email? <a href="mailto:hello@greenline-advisory.cn">hello@greenline-advisory.cn</a><br>
+          Office: 21F, 88 North Wuning Road, Putuo District, Shanghai 200063<br>
+          Office hours: Mon–Fri, 09:00–18:00
+        </p>
+      </div>
+
+      <div class="form-card">
+        <h3 id="form-heading">Project enquiry</h3>
+        <p class="form-sub">Fields marked <span class="required" aria-hidden="true">*</span> are required.
+          This is a front-end prototype: nothing leaves your browser.</p>
+
+        <form id="enquiry-form" novalidate aria-labelledby="form-heading">
+          <div class="row">
+            <div class="field">
+              <label class="label" for="full-name">Full name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="full-name" name="fullName" autocomplete="name" minlength="2" required aria-describedby="full-name-err">
+              <p class="err" id="full-name-err"></p>
+            </div>
+            <div class="field">
+              <label class="label" for="company">Company <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="company" name="company" autocomplete="organization" minlength="2" required aria-describedby="company-err">
+              <p class="err" id="company-err"></p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="email">Work email <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+              <p class="err" id="email-err"></p>
+            </div>
+            <div class="field">
+              <label class="label" for="phone">Phone or WeChat <span class="optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-err">
+              <p class="err" id="phone-err"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="service">Service <span class="required" aria-hidden="true">*</span></label>
+            <select id="service" name="service" required aria-describedby="service-err">
+              <option value="">Choose a service…</option>
+              <option value="baseline">Carbon baseline &amp; footprint — from ¥68,000</option>
+              <option value="reporting">ESG / sustainability report — from ¥95,000</option>
+              <option value="supplier">Supplier audit &amp; engagement — from ¥12,000</option>
+              <option value="roadmap">Net-zero roadmap &amp; targets — from ¥120,000</option>
+              <option value="training">Training for operations teams — from ¥18,000</option>
+              <option value="scoping">Free scoping call — 30 minutes</option>
+            </select>
+            <p class="err" id="service-err"></p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="budget">Budget range</label>
+              <select id="budget" name="budget">
+                <option value="">Not sure yet</option>
+                <option value="under-50k">Under ¥50,000</option>
+                <option value="50-100k">¥50,000 – ¥100,000</option>
+                <option value="100-200k">¥100,000 – ¥200,000</option>
+                <option value="over-200k">Over ¥200,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="timeline">Preferred start</label>
+              <select id="timeline" name="timeline">
+                <option value="">No fixed date</option>
+                <option value="this-quarter">This quarter</option>
+                <option value="next-quarter">Next quarter</option>
+                <option value="this-year">This year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="details">What do you need? <span class="optional">(optional)</span></label>
+            <textarea id="details" name="details" maxlength="300" aria-describedby="details-hint details-err" placeholder="Sites, sectors, the customer or bank asking for the data…"></textarea>
+            <p class="hint" id="details-hint"><span id="details-count">0</span> / 300</p>
+            <p class="err" id="details-err"></p>
+          </div>
+
+          <label class="check" for="consent">
+            <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
+            <span>I agree that Greenline Advisory may use these details to respond to this enquiry, in
+              line with the privacy notice. <span class="required" aria-hidden="true">*</span></span>
+          </label>
+          <p class="err" id="consent-err"></p>
+
+          <label class="check" for="newsletter">
+            <input type="checkbox" id="newsletter" name="newsletter">
+            <span>Send me the quarterly market note (four emails a year).</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <p class="form-note">Typical reply: two working days.</p>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="success" id="success" role="region" aria-labelledby="success-title" tabindex="-1" hidden>
+          <h3 id="success-title">Thank you — your enquiry is ready to send.</h3>
+          <p style="font-size:.9rem;color:var(--ink-soft);margin:0">In a live version of this page,
+            Greenline Advisory would confirm receipt by email within two working days.</p>
+          <dl>
+            <dt>Name</dt><dd id="s-name"></dd>
+            <dt>Company</dt><dd id="s-company"></dd>
+            <dt>Service</dt><dd id="s-service"></dd>
+            <dt>Budget</dt><dd id="s-budget"></dd>
+            <dt>Start</dt><dd id="s-timeline"></dd>
+          </dl>
+          <p class="disclaimer"><strong>No data was transmitted or stored.</strong> This is a
+            front-end-only prototype for ITECH1500 Assignment 2: the form validates and summarises in
+            your browser.</p>
+          <button class="btn btn-ghost" type="button" id="reset">Make another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Good questions</p>
+          <h2 id="faq-heading">A few things clients ask.</h2>
+        </div>
+        <p class="lede">If your question is not here, ask it in the form — a consultant answers, not a
+          sales team.</p>
+      </div>
+      <details>
+        <summary>Do you work with companies outside Shanghai?</summary>
+        <p>Yes. Most engagements are in the Yangtze River Delta and Pearl River Delta. Travel is billed
+          at cost and shown in the quote before you sign.</p>
+      </details>
+      <details>
+        <summary>What data do we need to start a baseline?</summary>
+        <p>Twelve months of electricity, gas and fuel bills, refrigerant records, and purchase data for
+          the main materials. If some of it is missing we say so in the method note rather than
+          guessing.</p>
+      </details>
+      <details>
+        <summary>Can you guarantee a specific reduction figure?</summary>
+        <p>No, and nobody reputable can. We commit to a method, a costed set of measures and a
+          measurement plan; the reduction depends on what you implement.</p>
+      </details>
+      <details>
+        <summary>How is our information handled?</summary>
+        <p>Data stays in China, under a confidentiality agreement signed before the first working
+          session. Personal contact details are used only to answer the enquiry.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-brand">Greenline Advisory</span>
+        <p style="margin:0">Sustainability consulting for mid-size manufacturers.<br>Shanghai, China.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p style="margin:0"><a href="#services">Carbon baseline</a><br><a href="#services">ESG reporting</a><br><a href="#services">Supplier audits</a><br><a href="#services">Net-zero roadmap</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="margin:0"><a href="mailto:hello@greenline-advisory.cn">hello@greenline-advisory.cn</a><br>+86 21 6288 4410<br>Mon–Fri, 09:00–18:00</p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p style="margin:0">We use the details you send only to answer your enquiry, and we keep them
+          for 12 months. No tracking scripts run on this page.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Greenline Advisory. A fictional organisation built for ITECH1500 Assessment 2.</span>
+      <span>Single-page prototype · front-end only · no backend, no live email. <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('enquiry-form');
+  var success = document.getElementById('success');
+  var status = document.getElementById('form-status');
+  var resetBtn = document.getElementById('reset');
+  var details = document.getElementById('details');
+  var count = document.getElementById('details-count');
+  var started = false;
+
+  var fields = {
+    fullName: { el: document.getElementById('full-name'), err: 'full-name-err' },
+    company: { el: document.getElementById('company'), err: 'company-err' },
+    email: { el: document.getElementById('email'), err: 'email-err' },
+    phone: { el: document.getElementById('phone'), err: 'phone-err' },
+    service: { el: document.getElementById('service'), err: 'service-err' },
+    consent: { el: document.getElementById('consent'), err: 'consent-err' }
+  };
+
+  function setError(key, message) {
+    var f = fields[key];
+    var p = document.getElementById(f.err);
+    p.textContent = message || '';
+    if (message) { f.el.setAttribute('aria-invalid', 'true'); }
+    else { f.el.removeAttribute('aria-invalid'); }
+  }
+
+  function check(key) {
+    var f = fields[key], v, emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    switch (key) {
+      case 'fullName':
+        v = f.el.value.trim();
+        if (!v) return 'Error: please enter your full name.';
+        if (v.length < 2) return 'Error: name must be at least 2 characters.';
+        return '';
+      case 'company':
+        v = f.el.value.trim();
+        if (!v) return 'Error: please enter your company name.';
+        if (v.length < 2) return 'Error: company name is too short.';
+        return '';
+      case 'email':
+        v = f.el.value.trim();
+        if (!v) return 'Error: please enter your work email.';
+        if (!emailRe.test(v)) return 'Error: enter a valid email, for example name@company.com.';
+        return '';
+      case 'phone':
+        v = f.el.value.trim();
+        if (v && v.replace(/[^0-9]/g, '').length < 6 && v.length < 4) {
+          return 'Error: enter at least 6 digits, or a WeChat ID.';
+        }
+        return '';
+      case 'service':
+        return f.el.value ? '' : 'Error: please choose a service.';
+      case 'consent':
+        return f.el.checked ? '' : 'Error: please agree to the privacy notice.';
+      default:
+        return '';
+    }
+  }
+
+  function validate(key) {
+    var msg = check(key);
+    setError(key, msg);
+    return !msg;
+  }
+
+  function validateAll() {
+    var first = null, ok = true;
+    Object.keys(fields).forEach(function (key) {
+      if (!validate(key)) { ok = false; if (!first) first = fields[key].el; }
+    });
+    if (!ok && first) { first.focus({ preventScroll: false }); }
+    return ok;
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    var el = fields[key].el;
+    var evt = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+    el.addEventListener(evt, function () { if (started) { validate(key); } });
+  });
+
+  details.addEventListener('input', function () {
+    count.textContent = String(details.value.length);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    started = true;
+    if (!validateAll()) {
+      status.textContent = 'Some fields need attention. Please check the messages in the form.';
+      return;
+    }
+    var serviceText = fields.service.el.options[fields.service.el.selectedIndex].text;
+    document.getElementById('s-name').textContent = fields.fullName.el.value.trim();
+    document.getElementById('s-company').textContent = fields.company.el.value.trim();
+    document.getElementById('s-service').textContent = serviceText;
+    document.getElementById('s-budget').textContent = document.getElementById('budget').selectedIndex === 0
+      ? 'Not sure yet'
+      : document.getElementById('budget').options[document.getElementById('budget').selectedIndex].text;
+    document.getElementById('s-timeline').textContent = document.getElementById('timeline').selectedIndex === 0
+      ? 'No fixed date'
+      : document.getElementById('timeline').options[document.getElementById('timeline').selectedIndex].text;
+
+    form.hidden = true;
+    document.getElementById('form-heading').hidden = true;
+    document.querySelector('.form-sub').hidden = true;
+    success.hidden = false;
+    status.textContent = 'Enquiry ready. Summary shown. No data was sent.';
+    success.focus({ preventScroll: true });
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  resetBtn.addEventListener('click', function () {
+    form.reset();
+    started = false;
+    Object.keys(fields).forEach(function (key) { setError(key, ''); });
+    count.textContent = '0';
+    success.hidden = true;
+    form.hidden = false;
+    document.getElementById('form-heading').hidden = false;
+    document.querySelector('.form-sub').hidden = false;
+    status.textContent = 'The form has been cleared.';
+    fields.service.el.focus({ preventScroll: true });
+  });
+
+  // package buttons preselect the service and jump to the form
+  document.querySelectorAll('.choose').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var value = a.getAttribute('data-service');
+      if (value) {
+        fields.service.el.value = value;
+        setError('service', '');
+      }
+    });
+  });
+}());
+</script>
+</body>
+</html>
